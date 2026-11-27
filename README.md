@@ -49,12 +49,19 @@ http://localhost:5500
 http://localhost:5500/admin.html
 ```
 
+## SEO
+
+- Canonical: https://hamner1975.github.io/HAMNER/
+- Sitemap: https://hamner1975.github.io/HAMNER/sitemap.xml
+- Robots: https://hamner1975.github.io/HAMNER/robots.txt
+- Imagen social: https://hamner1975.github.io/HAMNER/assets/img/og-image.jpg
+
 ## Pendientes
 
 - [ ] Cambiar la frase de acceso temporal del panel.
 - [ ] Probar el formulario de contacto en producción.
 - [ ] Probar el botón de WhatsApp en móvil.
-- [ ] Completar SEO: canonical, `og:image`, `robots.txt`, `sitemap.xml` y JSON-LD.
+- [x] Completar SEO: canonical, `og:image`, `robots.txt`, `sitemap.xml` y JSON-LD.
 - [ ] Verificar el sitio en Google Search Console.
 - [ ] Reemplazar los proyectos de ejemplo por proyectos reales.
 
