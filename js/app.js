@@ -256,6 +256,10 @@ createApp({
           throw new Error(`Formspree respondió con HTTP ${respuesta.status}`);
         }
 
+        if (window.HAMNER_TRACKING) {
+          window.HAMNER_TRACKING.lead("formulario");
+        }
+
         if (window.Swal) {
           await Swal.fire({
             icon: "success",
@@ -332,6 +336,9 @@ createApp({
         cancelButtonColor: "#64748B"
       }).then((resultado) => {
         if (resultado.isConfirmed) {
+          if (window.HAMNER_TRACKING) {
+            window.HAMNER_TRACKING.lead("correo");
+          }
           window.location.href = mailto;
         }
 

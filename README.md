@@ -56,6 +56,24 @@ http://localhost:5500/admin.html
 - Robots: https://hamner1975.github.io/HAMNER/robots.txt
 - Imagen social: https://hamner1975.github.io/HAMNER/assets/img/og-image.jpg
 
+## Medición y anuncios
+
+El archivo `js/tracking.js` ya tiene los eventos preparados para:
+
+- Clic en WhatsApp.
+- Clic en correo.
+- Envío exitoso del formulario.
+
+Para activarlos, completa estas variables al inicio de `js/tracking.js`:
+
+```js
+googleTagId: "AW-XXXXXXXXX",
+googleAdsConversionLabel: "XXXXXXXXXXXXXXXX",
+metaPixelId: "XXXXXXXXXXXXXXXX"
+```
+
+Sin esos IDs, el sitio funciona normal pero no envía eventos a Google Ads ni a Meta.
+
 ## Pendientes
 
 - [ ] Cambiar la frase de acceso temporal del panel.
@@ -63,6 +81,7 @@ http://localhost:5500/admin.html
 - [ ] Probar el botón de WhatsApp en móvil.
 - [x] Completar SEO: canonical, `og:image`, `robots.txt`, `sitemap.xml` y JSON-LD.
 - [ ] Verificar el sitio en Google Search Console.
+- [ ] Completar IDs de Google Ads y Meta Pixel.
 - [ ] Reemplazar los proyectos de ejemplo por proyectos reales.
 
 ## Tecnologías
