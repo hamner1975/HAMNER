@@ -1,0 +1,195 @@
+{
+  "perfil": {
+    "nombre": "HAMNER",
+    "marca": "HAMNER",
+    "rol": "Informático · Desarrollador Full Stack",
+    "cargo": "Gerente",
+    "empresa": "REDESSIL.COM",
+    "empresaDescripcion": "Empresa dedicada a la automatización y servicios en la nube para restaurantes y mesa de ayuda para mineras.",
+    "empresaUrl": "https://redessil.com",
+    "biografiaCorta": "Gerente de REDESSIL.COM e informático con más de 20 años de experiencia creando páginas web minimalistas, sistemas a medida y soluciones con IA para negocios que quieren crecer sin complicaciones.",
+    "biografia": "Soy informático de formación y desarrollador Full Stack con más de 20 años de experiencia en el mundo de la tecnología. Actualmente me desempeño como gerente de REDESSIL.COM, una empresa dedicada a la automatización y servicios en la nube para restaurantes y mesa de ayuda para mineras. He pasado por diferentes etapas: desde la base técnica de los sistemas hasta el desarrollo web moderno, los sistemas a medida, las PWA y la integración práctica de inteligencia artificial. En backend trabajo con PHP puro y Python puro, sin depender de frameworks innecesarios; en frontend, con HTML, CSS, JavaScript, Vue 3 y Bootstrap. Mi enfoque es simple: entender el problema, proponer una solución clara y construirla con tecnología mantenible, rápida y fácil de usar.",
+    "formacion": "Informática",
+    "enfoque": "La tecnología debe simplificar el negocio, no complicarlo.",
+    "trayectoria": [
+      {
+        "periodo": "Base",
+        "titulo": "Informática de formación",
+        "descripcion": "Una base técnica sólida para entender sistemas, datos, infraestructura y la lógica detrás de cada solución."
+      },
+      {
+        "periodo": "Evolución",
+        "titulo": "Desarrollo Full Stack",
+        "descripcion": "Más de dos décadas adaptándome a nuevas tecnologías, frameworks y formas de construir productos digitales."
+      },
+      {
+        "periodo": "Hoy",
+        "titulo": "Transformación digital e IA",
+        "descripcion": "Aplico esa experiencia para digitalizar procesos y integrar inteligencia artificial donde aporta valor real."
+      }
+    ],
+    "aniosExperiencia": 20,
+    "proyectosEntregados": 20,
+    "foto": "assets/img/profile.webp",
+    "ubicacion": "Perú · Zona horaria GMT-5",
+    "disponibilidad": "Disponible para nuevos proyectos",
+    "redes": {
+      "github": "",
+      "linkedin": "",
+      "whatsapp": "https://wa.me/51995069469"
+    }
+  },
+  "servicios": [
+    {
+      "id": "paginas-web",
+      "icono": "bi-window",
+      "titulo": "Páginas web minimalistas",
+      "descripcion": "Sitios rápidos, elegantes y 100% responsivos, pensados para comunicar tu propuesta de valor y convertir visitas en clientes.",
+      "items": [
+        "Diseño responsive",
+        "Optimización de velocidad",
+        "SEO técnico básico"
+      ]
+    },
+    {
+      "id": "sistemas-pwa",
+      "icono": "bi-phone",
+      "titulo": "Sistemas web y PWA",
+      "descripcion": "Aplicaciones web a medida e instalables en móvil y escritorio, con la experiencia de una app sin complicar la distribución.",
+      "items": [
+        "Aplicaciones instalables",
+        "Funcionamiento offline",
+        "Integración con APIs"
+      ]
+    },
+    {
+      "id": "transformacion-ia",
+      "icono": "bi-cpu",
+      "titulo": "Transformación digital e IA",
+      "descripcion": "Asesoría práctica para digitalizar procesos y aplicar inteligencia artificial donde realmente aporta valor al negocio.",
+      "items": [
+        "Automatización de procesos",
+        "Integración de IA",
+        "Acompañamiento estratégico"
+      ]
+    }
+  ],
+  "proyectos": [
+    {
+      "id": "gestion-pyme",
+      "titulo": "Sistema de gestión para PyME",
+      "categoria": "Sistema web",
+      "descripcion": "Panel para centralizar clientes, inventario y seguimiento de pedidos en una sola plataforma.",
+      "resultado": "Menos tareas manuales y mejor control del negocio.",
+      "imagen": "assets/img/projects/proyecto-1.svg",
+      "stack": ["Vue 3", "Bootstrap", "PHP", "MySQL"],
+      "enlace": "",
+      "etiqueta": "Proyecto de ejemplo"
+    },
+    {
+      "id": "pwa-campo",
+      "titulo": "PWA para equipo en campo",
+      "categoria": "Aplicación PWA",
+      "descripcion": "Aplicación instalable para registrar visitas y consultar información desde el móvil.",
+      "resultado": "Acceso al trabajo diario incluso sin conexión.",
+      "imagen": "assets/img/projects/proyecto-2.svg",
+      "stack": ["Vue 3", "PWA", "IndexedDB", "Bootstrap"],
+      "enlace": "",
+      "etiqueta": "Proyecto de ejemplo"
+    },
+    {
+      "id": "automatizacion-ia",
+      "titulo": "Automatización con IA para atención al cliente",
+      "categoria": "IA aplicada",
+      "descripcion": "Flujo de clasificación y respuesta inicial de solicitudes con derivación al equipo adecuado.",
+      "resultado": "Respuestas más rápidas y mejor priorización de casos.",
+      "imagen": "assets/img/projects/proyecto-3.svg",
+      "stack": ["Python", "API de IA", "Automatización", "MySQL"],
+      "enlace": "",
+      "etiqueta": "Proyecto de ejemplo"
+    }
+  ],
+  "tecnologias": [
+    {
+      "categoria": "Frontend",
+      "icono": "bi-window",
+      "items": ["HTML5", "CSS3", "JavaScript", "Vue 3", "Bootstrap 5"]
+    },
+    {
+      "categoria": "Backend",
+      "icono": "bi-server",
+      "items": ["PHP puro", "Python puro", "APIs REST"]
+    },
+    {
+      "categoria": "Aplicaciones",
+      "icono": "bi-phone",
+      "items": ["PWA", "Automatización", "Integración de IA"]
+    },
+    {
+      "categoria": "Herramientas",
+      "icono": "bi-tools",
+      "items": ["Git", "GitHub", "VS Code", "IA aplicada"]
+    }
+  ],
+  "proceso": [
+    {
+      "numero": "01",
+      "icono": "bi-search",
+      "titulo": "Diagnóstico",
+      "descripcion": "Entiendo el negocio, el problema y el objetivo antes de proponer cualquier solución."
+    },
+    {
+      "numero": "02",
+      "icono": "bi-diagram-3",
+      "titulo": "Propuesta",
+      "descripcion": "Defino alcance, enfoque técnico, tiempos y criterios claros de éxito."
+    },
+    {
+      "numero": "03",
+      "icono": "bi-code-slash",
+      "titulo": "Desarrollo",
+      "descripcion": "Construyo por etapas, con avances visibles y validación continua."
+    },
+    {
+      "numero": "04",
+      "icono": "bi-rocket-takeoff",
+      "titulo": "Entrega y acompañamiento",
+      "descripcion": "Publico, documento y te acompaño para que la solución siga funcionando."
+    }
+  ],
+  "testimonios": [],
+  "faq": [
+    {
+      "pregunta": "¿Cuánto tarda un proyecto?",
+      "respuesta": "Depende del alcance. Una página web minimalista puede tomar entre una y dos semanas; un sistema a medida o una PWA requiere más tiempo. Después del diagnóstico te entrego una propuesta con etapas y plazos claros."
+    },
+    {
+      "pregunta": "¿Qué incluye una página web?",
+      "respuesta": "Diseño responsive, estructura semántica, optimización de velocidad, SEO técnico básico y formularios de contacto. También puedo incluir integración con WhatsApp, analítica y despliegue en el hosting que elijas."
+    },
+    {
+      "pregunta": "¿Qué es una PWA y para qué sirve?",
+      "respuesta": "Una PWA es una aplicación web que se puede instalar en el móvil o escritorio y funcionar como una app. Permite acceso rápido, notificaciones y, en algunos casos, funcionamiento offline, sin pasar por una tienda de aplicaciones."
+    },
+    {
+      "pregunta": "¿Trabajas con PHP y Python?",
+      "respuesta": "Sí. En backend trabajo con PHP puro y Python puro, sin depender de frameworks innecesarios. En frontend utilizo HTML, CSS, JavaScript, Vue 3 y Bootstrap. La elección depende del problema y del contexto del proyecto."
+    },
+    {
+      "pregunta": "¿Cómo aplicas la inteligencia artificial?",
+      "respuesta": "La aplico donde aporta valor real: clasificación de solicitudes, respuestas iniciales, automatización de tareas repetitivas y análisis de información. Primero identificamos el proceso y luego definimos si la IA es realmente necesaria."
+    },
+    {
+      "pregunta": "¿Ofreces hosting y mantenimiento?",
+      "respuesta": "Puedo ayudarte a elegir el hosting adecuado según la tecnología. Para sitios estáticos, GitHub Pages es una opción gratuita; para PHP o Python se necesita un hosting con soporte de backend. El mantenimiento se puede acordar según el proyecto."
+    }
+  ],
+  "contacto": {
+    "email": "hamner@redessil.com",
+    "whatsapp": "51995069469",
+    "telefono": "+51 995 069 469",
+    "formspreeEndpoint": "https://formspree.io/f/mzerqpqj",
+    "mensaje": "Cuéntame qué necesitas y te responderé con una propuesta clara."
+  }
+}
+

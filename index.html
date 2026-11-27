@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HAMNER | Desarrollador Full Stack</title>
+  <meta name="description" content="Portafolio y servicios de desarrollo web: páginas minimalistas, sistemas a medida, PWA y soluciones con inteligencia artificial.">
+  <meta name="theme-color" content="#0B1220">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HAMNER | Desarrollador Full Stack">
+  <meta property="og:description" content="Páginas web rápidas, sistemas a medida, PWA y soluciones con IA para negocios que quieren crecer.">
+  <meta property="og:image" content="assets/img/og-image.jpg">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <div id="app" v-cloak>
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top" :class="{ 'navbar-scrolled': scrolled }" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand" href="#inicio">
+          <span>{{ perfil.marca }}</span><span class="brand-dot">.</span>
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#menuPrincipal"
+          aria-controls="menuPrincipal"
+          aria-expanded="false"
+          aria-label="Abrir menú de navegación"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="#inicio">
+                <i class="bi bi-house-door me-1" aria-hidden="true"></i>Inicio
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#servicios">
+                <i class="bi bi-grid me-1" aria-hidden="true"></i>Servicios
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#sobre-mi">
+                <i class="bi bi-person me-1" aria-hidden="true"></i>Sobre mí
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#portafolio">
+                <i class="bi bi-collection me-1" aria-hidden="true"></i>Portafolio
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contacto">
+                <i class="bi bi-envelope me-1" aria-hidden="true"></i>Contacto
+              </a>
+            </li>
+            <li class="nav-item ms-lg-3">
+              <a class="btn btn-brand btn-sm px-3 py-2" href="#contacto">
+                Hablemos
+                <i class="bi bi-arrow-up-right ms-1" aria-hidden="true"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero" id="inicio">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <span class="status-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              {{ perfil.disponibilidad }}
+            </span>
+
+            <p class="hero-eyebrow">
+              Hola, soy {{ perfil.nombre }} · {{ perfil.cargo }} en {{ perfil.empresa }}
+            </p>
+
+            <h1 class="hero-title">
+              Código claro.
+              <span class="d-block text-gradient">Resultados reales.</span>
+            </h1>
+
+            <p class="hero-lead">{{ perfil.biografiaCorta }}</p>
+
+            <div class="hero-actions">
+              <a class="btn btn-brand btn-lg" href="#portafolio">
+                Ver proyectos
+                <i class="bi bi-arrow-down-right ms-2" aria-hidden="true"></i>
+              </a>
+              <a class="btn btn-outline-light-custom btn-lg" href="#contacto">
+                <i class="bi bi-chat-dots me-2" aria-hidden="true"></i>
+                Hablemos
+              </a>
+            </div>
+
+            <div class="hero-stats" aria-label="Indicadores de experiencia">
+              <div class="hero-stat">
+                <strong>{{ perfil.aniosExperiencia }}+</strong>
+                <span>Años de experiencia</span>
+              </div>
+              <div class="hero-stat">
+                <strong>Full Stack</strong>
+                <span>Perfil técnico</span>
+              </div>
+              <div class="hero-stat">
+                <strong>100%</strong>
+                <span>Enfoque responsive</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="hero-visual">
+              <div class="avatar-frame">
+                <img
+                  v-if="perfil.foto"
+                  class="avatar-img"
+                  :src="perfil.foto"
+                  :alt="'Foto de ' + perfil.nombre"
+                >
+                <div v-else class="avatar-initials" aria-hidden="true">{{ iniciales }}</div>
+              </div>
+
+              <span class="tech-chip tech-chip-1">
+                <i class="bi bi-braces" aria-hidden="true"></i> Vue 3
+              </span>
+              <span class="tech-chip tech-chip-2">
+                <i class="bi bi-phone" aria-hidden="true"></i> PWA
+              </span>
+              <span class="tech-chip tech-chip-3">
+                <i class="bi bi-cpu" aria-hidden="true"></i> IA
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section class="section services" id="servicios">
+        <div class="container">
+          <div class="row justify-content-between align-items-end g-4 mb-5">
+            <div class="col-lg-7">
+              <span class="section-eyebrow">
+                <i class="bi bi-grid" aria-hidden="true"></i>
+                Servicios
+              </span>
+              <h2 class="section-title">
+                Soluciones digitales claras, rápidas y pensadas para tu negocio.
+              </h2>
+            </div>
+            <div class="col-lg-5">
+              <p class="section-lead">
+                Desde una página web minimalista hasta un sistema a medida o una
+                integración práctica de IA. Cada solución se diseña para resolver
+                un problema concreto, sin complicaciones innecesarias.
+              </p>
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <div
+              v-for="(servicio, index) in servicios"
+              :key="servicio.id"
+              class="col-md-6 col-lg-4"
+            >
+              <article class="service-card h-100">
+                <div class="service-card-top">
+                  <span class="service-icon">
+                    <i :class="['bi', servicio.icono]" aria-hidden="true"></i>
+                  </span>
+                  <span class="service-number">0{{ index + 1 }}</span>
+                </div>
+
+                <h3>{{ servicio.titulo }}</h3>
+                <p>{{ servicio.descripcion }}</p>
+
+                <ul class="service-list">
+                  <li v-for="item in servicio.items" :key="item">
+                    <i class="bi bi-check2" aria-hidden="true"></i>
+                    <span>{{ item }}</span>
+                  </li>
+                </ul>
+
+                <a class="service-link" href="#contacto">
+                  Solicitar propuesta
+                  <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
+              </article>
+            </div>
+
+            <div v-if="!cargando && !servicios.length" class="col-12">
+              <div class="alert alert-light border text-center mb-0">
+                No se pudieron cargar los servicios. Revisa que `data.json` esté
+                disponible y que estés usando Live Server o un servidor HTTP.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section about" id="sobre-mi">
+        <div class="container">
+          <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+              <span class="section-eyebrow">
+                <i class="bi bi-person" aria-hidden="true"></i>
+                Sobre mí
+              </span>
+              <h2 class="section-title">
+                Más de {{ perfil.aniosExperiencia }} años convirtiendo tecnología
+                en soluciones útiles.
+              </h2>
+
+              <p class="about-text">{{ perfil.biografia }}</p>
+              <p class="about-text">
+                No se trata solo de escribir código: se trata de entender el
+                contexto del negocio, ordenar las ideas y construir una solución
+                que puedas usar, mantener y hacer crecer con el tiempo.
+              </p>
+
+              <div class="about-actions">
+                <a class="btn btn-brand" href="#contacto">
+                  Hablemos de tu proyecto
+                  <i class="bi bi-arrow-up-right ms-1" aria-hidden="true"></i>
+                </a>
+                <a class="btn btn-outline-dark-custom" href="#portafolio">
+                  Ver portafolio
+                  <i class="bi bi-collection ms-1" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="col-lg-5 offset-lg-1">
+              <div class="about-card">
+                <div class="about-quote">
+                  <i class="bi bi-quote" aria-hidden="true"></i>
+                  <p>{{ perfil.enfoque }}</p>
+                </div>
+
+                <div class="about-facts">
+                  <div class="about-fact">
+                    <strong>{{ perfil.aniosExperiencia }}+</strong>
+                    <span>Años de experiencia</span>
+                  </div>
+                  <div class="about-fact">
+                    <strong>{{ perfil.formacion }}</strong>
+                    <span>Formación base</span>
+                  </div>
+                  <div class="about-fact">
+                    <strong>Full Stack</strong>
+                    <span>Especialidad técnica</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="current-role">
+            <div class="current-role-icon">
+              <i class="bi bi-building" aria-hidden="true"></i>
+            </div>
+            <div class="current-role-body">
+              <span class="current-role-label">Actualmente</span>
+              <h3>{{ perfil.cargo }} en {{ perfil.empresa }}</h3>
+              <p>{{ perfil.empresaDescripcion }}</p>
+            </div>
+            <a
+              v-if="perfil.empresaUrl"
+              class="current-role-link"
+              :href="perfil.empresaUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Visitar {{ perfil.empresa }}
+              <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <div class="trajectory-grid">
+            <article
+              v-for="etapa in perfil.trayectoria"
+              :key="etapa.periodo"
+              class="trajectory-card"
+            >
+              <span class="trajectory-label">{{ etapa.periodo }}</span>
+              <h3>{{ etapa.titulo }}</h3>
+              <p>{{ etapa.descripcion }}</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section portfolio" id="portafolio">
+        <div class="container">
+          <div class="row justify-content-between align-items-end g-4 mb-5">
+            <div class="col-lg-7">
+              <span class="section-eyebrow">
+                <i class="bi bi-collection" aria-hidden="true"></i>
+                Portafolio
+              </span>
+              <h2 class="section-title">
+                Proyectos donde la tecnología resuelve problemas reales.
+              </h2>
+            </div>
+            <div class="col-lg-5">
+              <p class="section-lead">
+                Una muestra de cómo convierto necesidades de negocio en
+                soluciones web claras, mantenibles y preparadas para crecer.
+              </p>
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <div
+              v-for="proyecto in proyectos"
+              :key="proyecto.id"
+              class="col-md-6 col-lg-4"
+            >
+              <article class="project-card h-100">
+                <div class="project-cover">
+                  <img
+                    v-if="proyecto.imagen"
+                    :src="proyecto.imagen"
+                    :alt="'Vista previa de ' + proyecto.titulo"
+                    loading="lazy"
+                  >
+                  <div v-else class="project-cover-placeholder">
+                    <i class="bi bi-window" aria-hidden="true"></i>
+                  </div>
+                  <span v-if="proyecto.etiqueta" class="project-tag">
+                    {{ proyecto.etiqueta }}
+                  </span>
+                </div>
+
+                <div class="project-body">
+                  <span class="project-category">{{ proyecto.categoria }}</span>
+                  <h3>{{ proyecto.titulo }}</h3>
+                  <p>{{ proyecto.descripcion }}</p>
+
+                  <div class="project-stack" aria-label="Tecnologías utilizadas">
+                    <span v-for="tech in proyecto.stack" :key="tech">
+                      {{ tech }}
+                    </span>
+                  </div>
+
+                  <div v-if="proyecto.resultado" class="project-result">
+                    <i class="bi bi-graph-up-arrow" aria-hidden="true"></i>
+                    <span>{{ proyecto.resultado }}</span>
+                  </div>
+
+                  <a
+                    v-if="proyecto.enlace"
+                    :href="proyecto.enlace"
+                    class="project-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Ver proyecto
+                    <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </article>
+            </div>
+
+            <div v-if="!cargando && !proyectos.length" class="col-12">
+              <div class="alert alert-light border text-center mb-0">
+                Todavía no hay proyectos cargados. Puedes agregarlos desde `data.json`.
+              </div>
+            </div>
+          </div>
+
+          <div class="portfolio-cta">
+            <p>
+              <strong>¿Tienes un proyecto en mente?</strong>
+              Conversemos y definamos el siguiente paso.
+            </p>
+            <a class="btn btn-brand" href="#contacto">
+              Hablemos
+              <i class="bi bi-arrow-up-right ms-1" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section stack" id="stack">
+        <div class="container">
+          <div class="row justify-content-between align-items-end g-4 mb-5">
+            <div class="col-lg-7">
+              <span class="section-eyebrow">
+                <i class="bi bi-layers" aria-hidden="true"></i>
+                Stack tecnológico
+              </span>
+              <h2 class="section-title">
+                Tecnología elegida por criterio, no por moda.
+              </h2>
+            </div>
+            <div class="col-lg-5">
+              <p class="section-lead">
+                Una base sólida de frontend y backend. Trabajo con PHP puro y
+                Python puro, sin frameworks innecesarios, y con herramientas
+                modernas para construir soluciones claras y mantenibles.
+              </p>
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <div
+              v-for="grupo in tecnologias"
+              :key="grupo.categoria"
+              class="col-md-6 col-lg-3"
+            >
+              <article class="stack-card h-100">
+                <span class="stack-icon">
+                  <i :class="['bi', grupo.icono]" aria-hidden="true"></i>
+                </span>
+                <h3>{{ grupo.categoria }}</h3>
+                <ul class="stack-list">
+                  <li v-for="item in grupo.items" :key="item">{{ item }}</li>
+                </ul>
+              </article>
+            </div>
+
+            <div v-if="!cargando && !tecnologias.length" class="col-12">
+              <div class="alert alert-light border text-center mb-0">
+                No se pudo cargar el stack tecnológico. Revisa `data.json`.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section process" id="proceso">
+        <div class="container">
+          <div class="row justify-content-between align-items-end g-4 mb-5">
+            <div class="col-lg-7">
+              <span class="section-eyebrow process-eyebrow">
+                <i class="bi bi-diagram-3" aria-hidden="true"></i>
+                Proceso
+              </span>
+              <h2 class="section-title">Un proceso claro, sin sorpresas.</h2>
+            </div>
+            <div class="col-lg-5">
+              <p class="section-lead process-lead">
+                Trabajo con un método simple y transparente: entender, proponer,
+                construir y acompañar. Así sabes en todo momento qué se está
+                haciendo y por qué.
+              </p>
+            </div>
+          </div>
+
+          <div class="process-grid">
+            <article
+              v-for="paso in proceso"
+              :key="paso.numero"
+              class="process-card"
+            >
+              <div class="process-card-top">
+                <span class="process-number">{{ paso.numero }}</span>
+                <span class="process-icon">
+                  <i :class="['bi', paso.icono]" aria-hidden="true"></i>
+                </span>
+              </div>
+              <h3>{{ paso.titulo }}</h3>
+              <p>{{ paso.descripcion }}</p>
+            </article>
+          </div>
+
+          <div v-if="!cargando && !proceso.length" class="alert alert-dark border-0 text-center mt-4 mb-0">
+            No se pudo cargar el proceso. Revisa `data.json`.
+          </div>
+
+          <div class="process-cta">
+            <p>
+              <strong>¿Empezamos?</strong>
+              Cuéntame tu idea y vemos el siguiente paso.
+            </p>
+            <a class="btn btn-brand" href="#contacto">
+              Empezar un proyecto
+              <i class="bi bi-arrow-up-right ms-1" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section faq" id="faq">
+        <div class="container">
+          <div class="row g-5 align-items-start">
+            <div class="col-lg-5">
+              <span class="section-eyebrow">
+                <i class="bi bi-question-circle" aria-hidden="true"></i>
+                FAQ
+              </span>
+              <h2 class="section-title">
+                Preguntas frecuentes antes de empezar.
+              </h2>
+              <p class="section-lead mt-3">
+                Aquí resuelvo las dudas más comunes sobre tiempos, tecnologías,
+                PWA, inteligencia artificial y mantenimiento. Si tu pregunta no
+                está, escríbeme.
+              </p>
+              <a class="btn btn-brand mt-4" href="#contacto">
+                Hacer otra pregunta
+                <i class="bi bi-arrow-up-right ms-1" aria-hidden="true"></i>
+              </a>
+            </div>
+
+            <div class="col-lg-7">
+              <div class="accordion faq-accordion" id="faqAccordion">
+                <div
+                  v-for="(item, index) in faq"
+                  :key="item.pregunta"
+                  class="accordion-item"
+                >
+                  <h3 class="accordion-header" :id="'faqHeading' + index">
+                    <button
+                      class="accordion-button"
+                      :class="{ collapsed: index !== 0 }"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      :data-bs-target="'#faqCollapse' + index"
+                      :aria-expanded="index === 0 ? 'true' : 'false'"
+                      :aria-controls="'faqCollapse' + index"
+                    >
+                      {{ item.pregunta }}
+                    </button>
+                  </h3>
+                  <div
+                    :id="'faqCollapse' + index"
+                    class="accordion-collapse collapse"
+                    :class="{ show: index === 0 }"
+                    :aria-labelledby="'faqHeading' + index"
+                    data-bs-parent="#faqAccordion"
+                  >
+                    <div class="accordion-body">{{ item.respuesta }}</div>
+                  </div>
+                </div>
+              </div>
+
+              <div v-if="!cargando && !faq.length" class="alert alert-light border text-center mt-4 mb-0">
+                No se pudieron cargar las preguntas frecuentes. Revisa `data.json`.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section contact" id="contacto">
+        <div class="container">
+          <div class="row g-5 align-items-start">
+            <div class="col-lg-5">
+              <span class="section-eyebrow">
+                <i class="bi bi-envelope" aria-hidden="true"></i>
+                Contacto
+              </span>
+              <h2 class="section-title">
+                ¿Conversamos sobre tu próximo proyecto?
+              </h2>
+              <p class="section-lead mt-3">{{ contacto.mensaje }}</p>
+
+              <div class="contact-list">
+                <a class="contact-item" :href="'mailto:' + contacto.email">
+                  <span class="contact-icon">
+                    <i class="bi bi-envelope" aria-hidden="true"></i>
+                  </span>
+                  <span>
+                    <small>Correo</small>
+                    <strong>{{ contacto.email }}</strong>
+                  </span>
+                </a>
+
+                <a
+                  class="contact-item"
+                  :href="whatsappMensajeUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="contact-icon contact-icon-whatsapp">
+                    <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                  </span>
+                  <span>
+                    <small>WhatsApp</small>
+                    <strong>{{ contacto.telefono }}</strong>
+                  </span>
+                </a>
+
+                <div class="contact-item">
+                  <span class="contact-icon">
+                    <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                  </span>
+                  <span>
+                    <small>Ubicación</small>
+                    <strong>{{ perfil.ubicacion }}</strong>
+                  </span>
+                </div>
+              </div>
+
+              <div class="contact-note">
+                <i class="bi bi-clock" aria-hidden="true"></i>
+                <span>Respondo normalmente en menos de 24 horas hábiles.</span>
+              </div>
+            </div>
+
+            <div class="col-lg-7">
+              <form class="contact-form" novalidate @submit.prevent="enviarFormulario">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="contacto-nombre" class="form-label">Nombre</label>
+                    <input
+                      id="contacto-nombre"
+                      v-model.trim="formulario.nombre"
+                      type="text"
+                      name="nombre"
+                      class="form-control"
+                      :class="{ 'is-invalid': errores.nombre, 'is-valid': formulario.nombre && !errores.nombre }"
+                      placeholder="Tu nombre"
+                      autocomplete="name"
+                      @input="validarCampo('nombre')"
+                      @blur="validarCampo('nombre')"
+                    >
+                    <div v-if="errores.nombre" class="invalid-feedback">
+                      {{ errores.nombre }}
+                    </div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="contacto-email" class="form-label">Correo</label>
+                    <input
+                      id="contacto-email"
+                      v-model.trim="formulario.email"
+                      type="email"
+                      name="email"
+                      class="form-control"
+                      :class="{ 'is-invalid': errores.email, 'is-valid': formulario.email && !errores.email }"
+                      placeholder="tucorreo@dominio.com"
+                      autocomplete="email"
+                      @input="validarCampo('email')"
+                      @blur="validarCampo('email')"
+                    >
+                    <div v-if="errores.email" class="invalid-feedback">
+                      {{ errores.email }}
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="contacto-servicio" class="form-label">Servicio de interés</label>
+                    <select
+                      id="contacto-servicio"
+                      v-model="formulario.servicio"
+                      name="servicio"
+                      class="form-select"
+                      :class="{ 'is-invalid': errores.servicio, 'is-valid': formulario.servicio && !errores.servicio }"
+                      @change="validarCampo('servicio')"
+                    >
+                      <option value="" disabled>Selecciona una opción</option>
+                      <option value="Página web minimalista">Página web minimalista</option>
+                      <option value="Sistema web o PWA">Sistema web o PWA</option>
+                      <option value="Transformación digital e IA">Transformación digital e IA</option>
+                      <option value="Otro proyecto">Otro proyecto</option>
+                    </select>
+                    <div v-if="errores.servicio" class="invalid-feedback">
+                      {{ errores.servicio }}
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="contacto-mensaje" class="form-label">Mensaje</label>
+                    <textarea
+                      id="contacto-mensaje"
+                      v-model.trim="formulario.mensaje"
+                      name="mensaje"
+                      class="form-control"
+                      rows="5"
+                      :class="{ 'is-invalid': errores.mensaje, 'is-valid': formulario.mensaje && !errores.mensaje }"
+                      placeholder="Cuéntame qué necesitas, para cuándo y qué resultado esperas."
+                      @input="validarCampo('mensaje')"
+                      @blur="validarCampo('mensaje')"
+                    ></textarea>
+                    <div v-if="errores.mensaje" class="invalid-feedback">
+                      {{ errores.mensaje }}
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="form-check">
+                      <input
+                        id="contacto-privacidad"
+                        v-model="formulario.privacidad"
+                        name="privacidad"
+                        class="form-check-input"
+                        :class="{ 'is-invalid': errores.privacidad }"
+                        type="checkbox"
+                        @change="validarCampo('privacidad')"
+                      >
+                      <label class="form-check-label" for="contacto-privacidad">
+                        Acepto que mis datos se usen únicamente para responder a esta consulta.
+                      </label>
+                      <div v-if="errores.privacidad" class="invalid-feedback">
+                        {{ errores.privacidad }}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="d-none" aria-hidden="true">
+                    <label for="contacto-gotcha">No completar este campo</label>
+                    <input
+                      id="contacto-gotcha"
+                      v-model="formulario._gotcha"
+                      type="text"
+                      name="_gotcha"
+                      tabindex="-1"
+                      autocomplete="off"
+                    >
+                  </div>
+
+                  <div class="col-12 d-flex flex-column flex-sm-row align-items-sm-center gap-3">
+                    <button type="submit" class="btn btn-brand" :disabled="enviando">
+                      {{ enviando ? "Enviando..." : "Enviar mensaje" }}
+                      <i
+                        :class="enviando ? 'spinner-border spinner-border-sm ms-2' : 'bi bi-send ms-2'"
+                        aria-hidden="true"
+                      ></i>
+                    </button>
+                    <span class="contact-form-note">
+                      {{
+                        contacto.formspreeEndpoint
+                          ? "Tu mensaje se enviará directamente a mi correo."
+                          : "Se abrirá tu correo con el mensaje preparado."
+                      }}
+                    </span>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="row g-5 footer-main">
+          <div class="col-lg-4">
+            <a class="footer-brand" href="#inicio">
+              {{ perfil.marca }}<span>.</span>
+            </a>
+            <p class="footer-description">{{ perfil.biografiaCorta }}</p>
+
+            <div class="footer-social">
+              <a :href="'mailto:' + contacto.email" aria-label="Enviar correo">
+                <i class="bi bi-envelope" aria-hidden="true"></i>
+              </a>
+              <a
+                :href="whatsappMensajeUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Escribir por WhatsApp"
+              >
+                <i class="bi bi-whatsapp" aria-hidden="true"></i>
+              </a>
+              <a
+                :href="perfil.empresaUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visitar REDESSIL.COM"
+              >
+                <i class="bi bi-building" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-6 col-lg-2">
+            <h3 class="footer-heading">Explorar</h3>
+            <ul class="footer-links">
+              <li><a href="#inicio">Inicio</a></li>
+              <li><a href="#servicios">Servicios</a></li>
+              <li><a href="#sobre-mi">Sobre mí</a></li>
+              <li><a href="#portafolio">Portafolio</a></li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-lg-2">
+            <h3 class="footer-heading">Recursos</h3>
+            <ul class="footer-links">
+              <li><a href="#stack">Stack</a></li>
+              <li><a href="#proceso">Proceso</a></li>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="#contacto">Contacto</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-4">
+            <h3 class="footer-heading">Contacto directo</h3>
+            <ul class="footer-contact">
+              <li>
+                <a :href="'mailto:' + contacto.email">
+                  <i class="bi bi-envelope" aria-hidden="true"></i>
+                  <span>{{ contacto.email }}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  :href="whatsappMensajeUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                  <span>{{ contacto.telefono }}</span>
+                </a>
+              </li>
+              <li>
+                <span>
+                  <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                  {{ perfil.ubicacion }}
+                </span>
+              </li>
+            </ul>
+
+            <a
+              class="footer-company"
+              :href="perfil.empresaUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="bi bi-building" aria-hidden="true"></i>
+              {{ perfil.cargo }} en {{ perfil.empresa }}
+              <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© {{ anioActual }} {{ perfil.marca }}. Todos los derechos reservados.</p>
+          <a class="back-to-top" href="#inicio">
+            Volver arriba
+            <i class="bi bi-arrow-up" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <a
+      v-if="contacto.whatsapp"
+      class="whatsapp-float"
+      :href="whatsappMensajeUrl"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Escríbeme por WhatsApp"
+    >
+      <i class="bi bi-whatsapp" aria-hidden="true"></i>
+    </a>
+  </div>
+
+  <noscript>
+    <div class="container py-4">
+      <div class="alert alert-warning mb-0">
+        Este sitio necesita JavaScript para cargar el contenido dinámico del portafolio.
+      </div>
+    </div>
+  </noscript>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

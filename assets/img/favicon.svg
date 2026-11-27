@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="HAMNER">
+  <rect width="64" height="64" rx="14" fill="#0B1220"/>
+  <path d="M18 46V18h8v10h12V18h8v28h-8V35H26v11z" fill="#2563EB"/>
+  <circle cx="48" cy="20" r="4" fill="#06B6D4"/>
+</svg>

@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel | HAMNER</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0B1220">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/admin.css" rel="stylesheet">
+</head>
+<body class="admin-body">
+  <div id="adminApp" v-cloak>
+    <section v-if="!autenticado" class="admin-login">
+      <div class="login-card">
+        <a class="login-brand" href="index.html">
+          {{ marcaTemporal }}<span>.</span>
+        </a>
+        <p class="login-eyebrow">Panel privado</p>
+        <h1>Acceso al dashboard</h1>
+        <p class="login-description">
+          Ingresa tu frase de acceso para administrar el perfil, los servicios
+          y los proyectos del portafolio.
+        </p>
+
+        <form class="mt-4" novalidate @submit.prevent="iniciarSesion">
+          <label class="form-label" for="admin-password">Frase de acceso</label>
+          <div class="input-group">
+            <input
+              id="admin-password"
+              v-model="password"
+              :type="mostrarPassword ? 'text' : 'password'"
+              class="form-control"
+              :class="{ 'is-invalid': errorLogin }"
+              placeholder="Tu frase de acceso"
+              autocomplete="current-password"
+            >
+            <button
+              class="btn btn-outline-secondary"
+              type="button"
+              :aria-label="mostrarPassword ? 'Ocultar frase' : 'Mostrar frase'"
+              @click="mostrarPassword = !mostrarPassword"
+            >
+              <i :class="mostrarPassword ? 'bi bi-eye-slash' : 'bi bi-eye'" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div v-if="errorLogin" class="invalid-feedback d-block">{{ errorLogin }}</div>
+
+          <button class="btn btn-admin-primary w-100 mt-3" type="submit" :disabled="loginCargando">
+            <span v-if="loginCargando" class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+            {{ loginCargando ? "Verificando..." : "Entrar al panel" }}
+            <i v-if="!loginCargando" class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+          </button>
+        </form>
+
+        <p class="login-note">
+          <i class="bi bi-shield-lock" aria-hidden="true"></i>
+          Acceso básico del lado del cliente. No guardes información sensible aquí.
+        </p>
+
+        <a class="login-back" href="index.html">
+          <i class="bi bi-arrow-left" aria-hidden="true"></i>
+          Volver al sitio
+        </a>
+      </div>
+    </section>
+
+    <div v-else class="admin-shell">
+      <aside class="admin-sidebar">
+        <div>
+          <a class="admin-brand" href="index.html">
+            {{ datos.perfil.marca || "HAMNER" }}<span>.</span>
+          </a>
+          <p class="admin-sidebar-label">Panel de administración</p>
+
+          <nav class="admin-nav" aria-label="Secciones del panel">
+            <button
+              v-for="tab in tabs"
+              :key="tab.id"
+              type="button"
+              :class="{ active: tabActiva === tab.id }"
+              @click="tabActiva = tab.id"
+            >
+              <i :class="['bi', tab.icono]" aria-hidden="true"></i>
+              <span>{{ tab.titulo }}</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="admin-sidebar-footer">
+          <button type="button" @click="abrirPreview">
+            <i class="bi bi-eye" aria-hidden="true"></i>
+            Vista previa
+          </button>
+          <button type="button" @click="cerrarSesion">
+            <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+            Cerrar sesión
+          </button>
+        </div>
+      </aside>
+
+      <main class="admin-main">
+        <header class="admin-topbar">
+          <div>
+            <p class="admin-eyebrow">Dashboard</p>
+            <h1>{{ tabTitulo }}</h1>
+            <p class="admin-subtitle">
+              {{ origenDatos === "borrador" ? "Trabajando sobre el borrador local" : "Datos cargados desde data.json" }}
+              <span v-if="ultimoGuardado">· Guardado {{ ultimoGuardado }}</span>
+            </p>
+          </div>
+
+          <div class="admin-actions">
+            <button class="btn btn-outline-secondary" type="button" @click="restaurarDesdeJson">
+              <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+              Restaurar
+            </button>
+            <button class="btn btn-admin-primary" type="button" @click="exportarData">
+              <i class="bi bi-download" aria-hidden="true"></i>
+              Exportar data.json
+            </button>
+          </div>
+        </header>
+
+        <div class="admin-alert">
+          <i class="bi bi-info-circle" aria-hidden="true"></i>
+          <p>
+            Los cambios se guardan como borrador en este navegador. Para
+            publicarlos, exporta <code>data.json</code>, reemplázalo en tu
+            repositorio y haz commit.
+          </p>
+        </div>
+
+        <section v-show="tabActiva === 'perfil'" class="admin-panel">
+          <div class="admin-panel-header">
+            <div>
+              <h2>Perfil público</h2>
+              <p>Estos datos alimentan el hero, la sección “Sobre mí” y el footer.</p>
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="perfil-nombre">Nombre</label>
+              <input
+                id="perfil-nombre"
+                v-model="datos.perfil.nombre"
+                type="text"
+                class="form-control"
+                :class="estadoCampo(datos.perfil.nombre)"
+              >
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label" for="perfil-marca">Marca</label>
+              <input
+                id="perfil-marca"
+                v-model="datos.perfil.marca"
+                type="text"
+                class="form-control"
+                :class="estadoCampo(datos.perfil.marca)"
+              >
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label" for="perfil-rol">Rol</label>
+              <input
+                id="perfil-rol"
+                v-model="datos.perfil.rol"
+                type="text"
+                class="form-control"
+                :class="estadoCampo(datos.perfil.rol)"
+              >
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label" for="perfil-cargo">Cargo actual</label>
+              <input id="perfil-cargo" v-model="datos.perfil.cargo" type="text" class="form-control">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label" for="perfil-empresa">Empresa</label>
+              <input id="perfil-empresa" v-model="datos.perfil.empresa" type="text" class="form-control">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label" for="perfil-empresa-url">URL de la empresa</label>
+              <input id="perfil-empresa-url" v-model="datos.perfil.empresaUrl" type="url" class="form-control" placeholder="https://redessil.com">
+            </div>
+
+            <div class="col-12">
+              <label class="form-label" for="perfil-empresa-desc">Descripción de la empresa</label>
+              <textarea id="perfil-empresa-desc" v-model="datos.perfil.empresaDescripcion" class="form-control" rows="2"></textarea>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label" for="perfil-anios">Años de experiencia</label>
+              <input id="perfil-anios" v-model.number="datos.perfil.aniosExperiencia" type="number" min="0" class="form-control">
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label" for="perfil-proyectos">Proyectos entregados</label>
+              <input id="perfil-proyectos" v-model.number="datos.perfil.proyectosEntregados" type="number" min="0" class="form-control">
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label" for="perfil-formacion">Formación</label>
+              <input id="perfil-formacion" v-model="datos.perfil.formacion" type="text" class="form-control">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label" for="perfil-ubicacion">Ubicación</label>
+              <input id="perfil-ubicacion" v-model="datos.perfil.ubicacion" type="text" class="form-control">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label" for="perfil-disponibilidad">Disponibilidad</label>
+              <input id="perfil-disponibilidad" v-model="datos.perfil.disponibilidad" type="text" class="form-control">
+            </div>
+
+            <div class="col-12">
+              <label class="form-label" for="perfil-foto">Ruta o URL de la foto</label>
+              <input id="perfil-foto" v-model="datos.perfil.foto" type="text" class="form-control" placeholder="assets/img/profile.webp">
+              <p class="admin-hint">
+                Para cambiar la foto, sube el archivo a <code>assets/img/</code> y escribe aquí la ruta.
+              </p>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label" for="perfil-enfoque">Frase de enfoque</label>
+              <input id="perfil-enfoque" v-model="datos.perfil.enfoque" type="text" class="form-control">
+            </div>
+
+            <div class="col-12">
+              <label class="form-label" for="perfil-bio-corta">Biografía corta</label>
+              <textarea
+                id="perfil-bio-corta"
+                v-model="datos.perfil.biografiaCorta"
+                class="form-control"
+                :class="estadoCampo(datos.perfil.biografiaCorta)"
+                rows="3"
+              ></textarea>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label" for="perfil-bio">Biografía completa</label>
+              <textarea
+                id="perfil-bio"
+                v-model="datos.perfil.biografia"
+                class="form-control"
+                :class="estadoCampo(datos.perfil.biografia)"
+                rows="6"
+              ></textarea>
+            </div>
+          </div>
+
+          <hr class="admin-divider">
+
+          <h3 class="admin-subheading">Redes y enlaces</h3>
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label" for="perfil-github">GitHub</label>
+              <input id="perfil-github" v-model="datos.perfil.redes.github" type="url" class="form-control" placeholder="https://github.com/usuario">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="perfil-linkedin">LinkedIn</label>
+              <input id="perfil-linkedin" v-model="datos.perfil.redes.linkedin" type="url" class="form-control" placeholder="https://linkedin.com/in/usuario">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="perfil-whatsapp">WhatsApp</label>
+              <input id="perfil-whatsapp" v-model="datos.perfil.redes.whatsapp" type="url" class="form-control" placeholder="https://wa.me/51995069469">
+            </div>
+          </div>
+        </section>
+
+        <section v-show="tabActiva === 'servicios'" class="admin-panel">
+          <div class="admin-panel-header">
+            <div>
+              <h2>Servicios</h2>
+              <p>Edita las tarjetas que aparecen en la sección de servicios.</p>
+            </div>
+            <button class="btn btn-admin-primary" type="button" @click="agregarServicio">
+              <i class="bi bi-plus-lg" aria-hidden="true"></i>
+              Agregar servicio
+            </button>
+          </div>
+
+          <div v-if="!datos.servicios.length" class="admin-empty">
+            <i class="bi bi-grid" aria-hidden="true"></i>
+            <p>No hay servicios. Agrega el primero.</p>
+          </div>
+
+          <div class="admin-list">
+            <article
+              v-for="(servicio, index) in datos.servicios"
+              :key="servicio.id"
+              class="admin-item"
+            >
+              <div class="admin-item-header">
+                <div class="admin-item-title">
+                  <span class="admin-item-icon">
+                    <i :class="['bi', servicio.icono || 'bi-stars']" aria-hidden="true"></i>
+                  </span>
+                  <div>
+                    <span class="admin-item-number">Servicio {{ index + 1 }}</span>
+                    <h3>{{ servicio.titulo || "Sin título" }}</h3>
+                  </div>
+                </div>
+                <button class="btn btn-sm btn-outline-danger" type="button" @click="eliminarServicio(index)">
+                  <i class="bi bi-trash" aria-hidden="true"></i>
+                  Eliminar
+                </button>
+              </div>
+
+              <div class="row g-3">
+                <div class="col-md-4">
+                  <label class="form-label" :for="'servicio-icono-' + index">Icono Bootstrap</label>
+                  <input
+                    :id="'servicio-icono-' + index"
+                    v-model="servicio.icono"
+                    type="text"
+                    class="form-control"
+                    placeholder="bi-window"
+                  >
+                  <p class="admin-hint">Ejemplos: bi-window, bi-phone, bi-cpu.</p>
+                </div>
+                <div class="col-md-8">
+                  <label class="form-label" :for="'servicio-titulo-' + index">Título</label>
+                  <input
+                    :id="'servicio-titulo-' + index"
+                    v-model="servicio.titulo"
+                    type="text"
+                    class="form-control"
+                    :class="estadoCampo(servicio.titulo)"
+                  >
+                </div>
+                <div class="col-12">
+                  <label class="form-label" :for="'servicio-desc-' + index">Descripción</label>
+                  <textarea
+                    :id="'servicio-desc-' + index"
+                    v-model="servicio.descripcion"
+                    class="form-control"
+                    :class="estadoCampo(servicio.descripcion)"
+                    rows="2"
+                  ></textarea>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" :for="'servicio-items-' + index">Beneficios, uno por línea</label>
+                  <textarea
+                    :id="'servicio-items-' + index"
+                    :value="servicio.items.join('\n')"
+                    class="form-control"
+                    rows="3"
+                    @input="actualizarItems(servicio, $event.target.value)"
+                  ></textarea>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section v-show="tabActiva === 'proyectos'" class="admin-panel">
+          <div class="admin-panel-header">
+            <div>
+              <h2>Proyectos</h2>
+              <p>Administra las tarjetas del portafolio.</p>
+            </div>
+            <button class="btn btn-admin-primary" type="button" @click="agregarProyecto">
+              <i class="bi bi-plus-lg" aria-hidden="true"></i>
+              Agregar proyecto
+            </button>
+          </div>
+
+          <div v-if="!datos.proyectos.length" class="admin-empty">
+            <i class="bi bi-collection" aria-hidden="true"></i>
+            <p>No hay proyectos. Agrega el primero.</p>
+          </div>
+
+          <div class="admin-list">
+            <article
+              v-for="(proyecto, index) in datos.proyectos"
+              :key="proyecto.id"
+              class="admin-item"
+            >
+              <div class="admin-item-header">
+                <div class="admin-item-title">
+                  <span class="admin-item-icon">
+                    <i class="bi bi-collection" aria-hidden="true"></i>
+                  </span>
+                  <div>
+                    <span class="admin-item-number">Proyecto {{ index + 1 }}</span>
+                    <h3>{{ proyecto.titulo || "Sin título" }}</h3>
+                  </div>
+                </div>
+                <button class="btn btn-sm btn-outline-danger" type="button" @click="eliminarProyecto(index)">
+                  <i class="bi bi-trash" aria-hidden="true"></i>
+                  Eliminar
+                </button>
+              </div>
+
+              <div class="row g-3">
+                <div class="col-md-8">
+                  <label class="form-label" :for="'proyecto-titulo-' + index">Título</label>
+                  <input
+                    :id="'proyecto-titulo-' + index"
+                    v-model="proyecto.titulo"
+                    type="text"
+                    class="form-control"
+                    :class="estadoCampo(proyecto.titulo)"
+                  >
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label" :for="'proyecto-categoria-' + index">Categoría</label>
+                  <input
+                    :id="'proyecto-categoria-' + index"
+                    v-model="proyecto.categoria"
+                    type="text"
+                    class="form-control"
+                    placeholder="Sistema web"
+                  >
+                </div>
+                <div class="col-12">
+                  <label class="form-label" :for="'proyecto-desc-' + index">Descripción</label>
+                  <textarea
+                    :id="'proyecto-desc-' + index"
+                    v-model="proyecto.descripcion"
+                    class="form-control"
+                    :class="estadoCampo(proyecto.descripcion)"
+                    rows="2"
+                  ></textarea>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" :for="'proyecto-resultado-' + index">Resultado</label>
+                  <input
+                    :id="'proyecto-resultado-' + index"
+                    v-model="proyecto.resultado"
+                    type="text"
+                    class="form-control"
+                  >
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" :for="'proyecto-etiqueta-' + index">Etiqueta</label>
+                  <input
+                    :id="'proyecto-etiqueta-' + index"
+                    v-model="proyecto.etiqueta"
+                    type="text"
+                    class="form-control"
+                    placeholder="Proyecto de ejemplo"
+                  >
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" :for="'proyecto-imagen-' + index">Ruta o URL de la imagen</label>
+                  <input
+                    :id="'proyecto-imagen-' + index"
+                    v-model="proyecto.imagen"
+                    type="text"
+                    class="form-control"
+                    placeholder="assets/img/projects/proyecto-1.svg"
+                  >
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" :for="'proyecto-stack-' + index">Stack, separado por comas</label>
+                  <input
+                    :id="'proyecto-stack-' + index"
+                    :value="proyecto.stack.join(', ')"
+                    type="text"
+                    class="form-control"
+                    @input="actualizarStack(proyecto, $event.target.value)"
+                  >
+                </div>
+                <div class="col-12">
+                  <label class="form-label" :for="'proyecto-enlace-' + index">Enlace del proyecto</label>
+                  <input
+                    :id="'proyecto-enlace-' + index"
+                    v-model="proyecto.enlace"
+                    type="url"
+                    class="form-control"
+                    placeholder="https://..."
+                  >
+                </div>
+                <div v-if="proyecto.imagen" class="col-12">
+                  <p class="admin-hint mb-2">Vista previa de la portada:</p>
+                  <img class="admin-project-preview" :src="proyecto.imagen" :alt="'Vista previa de ' + (proyecto.titulo || 'proyecto')">
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section v-show="tabActiva === 'ajustes'" class="admin-panel">
+          <div class="admin-panel-header">
+            <div>
+              <h2>Contacto y ajustes</h2>
+              <p>Configura los canales de contacto y la seguridad del panel.</p>
+            </div>
+          </div>
+
+          <h3 class="admin-subheading">Datos de contacto</h3>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="contacto-email">Correo</label>
+              <input
+                id="contacto-email"
+                v-model="datos.contacto.email"
+                type="email"
+                class="form-control"
+                :class="estadoCampo(datos.contacto.email)"
+              >
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="contacto-telefono">Teléfono visible</label>
+              <input id="contacto-telefono" v-model="datos.contacto.telefono" type="text" class="form-control">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="contacto-whatsapp">WhatsApp internacional</label>
+              <input
+                id="contacto-whatsapp"
+                v-model="datos.contacto.whatsapp"
+                type="text"
+                class="form-control"
+                :class="estadoCampo(datos.contacto.whatsapp)"
+                placeholder="51995069469"
+              >
+              <p class="admin-hint">Sin espacios, sin + y con código de país.</p>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="contacto-formspree">Endpoint de Formspree</label>
+              <input
+                id="contacto-formspree"
+                v-model="datos.contacto.formspreeEndpoint"
+                type="url"
+                class="form-control"
+                placeholder="https://formspree.io/f/mzerqpqj"
+              >
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="contacto-mensaje">Mensaje introductorio</label>
+              <textarea id="contacto-mensaje" v-model="datos.contacto.mensaje" class="form-control" rows="3"></textarea>
+            </div>
+          </div>
+
+          <hr class="admin-divider">
+
+          <h3 class="admin-subheading">Seguridad</h3>
+          <p class="admin-hint">
+            Cambia la frase de acceso de este navegador. La frase se guarda
+            localmente; si borras los datos del navegador, volverá la frase
+            temporal.
+          </p>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="nueva-password">Nueva frase</label>
+              <input id="nueva-password" v-model="nuevaPassword" type="password" class="form-control" autocomplete="new-password">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="confirmar-password">Confirmar frase</label>
+              <input id="confirmar-password" v-model="confirmarPassword" type="password" class="form-control" autocomplete="new-password">
+            </div>
+          </div>
+          <button class="btn btn-outline-secondary mt-3" type="button" @click="cambiarPassword">
+            <i class="bi bi-key" aria-hidden="true"></i>
+            Cambiar frase de acceso
+          </button>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
+
